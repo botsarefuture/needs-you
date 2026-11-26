@@ -1,0 +1,7 @@
+{
+  "name": "needs-you",
+  "owner": { "name": "Olivia" },
+  "plugins": [
+    { "name": "needs-you", "source": "./", "description": "Shows which of your Claude Code sessions are waiting on you, and what each one asked." }
+  ]
+}
