@@ -1,6 +1,6 @@
 import { expect, test } from 'claude-code/testing'
 
-import { age, parseSession, summaryLine } from './register'
+import { age, parseSession, pinPlan, summaryLine } from './register'
 
 const base = {
   sessionId: 'local_1',
@@ -56,4 +56,10 @@ test('the row above the prompt lists what each session asked', async ($, on) => 
     expect((await ui.find({ type: 'Text', text: /Tailscale/ }))?.text).toMatch(/Job search/)
     await ui.unmount()
   }
+})
+
+test('pins only new waiting sessions, unpins only its own answered ones', async () => {
+  expect(pinPlan(['a', 'b'], [])).toEqual({ pin: ['a', 'b'], unpin: [] })
+  expect(pinPlan(['a'], ['a', 'b'])).toEqual({ pin: [], unpin: ['b'] })
+  expect(pinPlan([], [])).toEqual({ pin: [], unpin: [] })
 })
