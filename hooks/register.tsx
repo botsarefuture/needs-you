@@ -54,6 +54,11 @@ export function age(at: number, now = Date.now()): string {
   return h < 48 ? `${h}h` : `${Math.round(h / 24)}d`
 }
 
+/** A link that opens the session; the desktop app takes claude.ai links itself. */
+export function sessionLink(id: string): string {
+  return `https://claude.ai/code/${encodeURIComponent(id)}`
+}
+
 export function summaryLine(list: Waiting[]): string | undefined {
   if (list.length === 0) return undefined
   return list.length === 1 ? '1 session needs you' : `${list.length} sessions need you`
@@ -124,23 +129,27 @@ export const register: Register = on => {
     if (list.length === 0) return { text: 'No session is waiting on you.' }
     const now = Date.now()
     return {
-      text: list.map(w => `• ${w.title} (${age(w.at, now)} ago): ${w.ask}`).join('\n'),
+      text: list.map(w => `• ${w.title} (${age(w.at, now)} ago): ${w.ask}\n  ${sessionLink(w.id)}`).join('\n'),
     }
   })
 
   on('ui.render', { component: 'AbovePrompt' }, async ($, e, next) => {
     const list = await read($, waiting)
     if (list.length === 0 || e.props.hasSurvey) return next(e)
-    const { Box, Text } = $.ui.resolve(e)
+    const { Box, Link, Text } = $.ui.resolve(e)
     const now = Date.now()
     const more = list.length - ROWS
     return (
       <Box flexDirection="column">
         <Text bold>{summaryLine(list)}</Text>
         {list.slice(0, ROWS).map(w => (
-          <Text dimColor>
-            {`· ${w.title}${w.scheduled ? ' [scheduled]' : ''} (${age(w.at, now)}): ${w.ask.length > 110 ? `${w.ask.slice(0, 107)}…` : w.ask}`}
-          </Text>
+          <Box>
+            <Text dimColor>· </Text>
+            <Link href={sessionLink(w.id)} label={w.title} />
+            <Text dimColor>
+              {`${w.scheduled ? ' [scheduled]' : ''} (${age(w.at, now)}): ${w.ask.length > 100 ? `${w.ask.slice(0, 97)}…` : w.ask}`}
+            </Text>
+          </Box>
         ))}
         {more > 0 && <Text dimColor>{`  +${more} more: /needs-you`}</Text>}
       </Box>
