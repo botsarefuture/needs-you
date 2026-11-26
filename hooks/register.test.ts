@@ -52,7 +52,6 @@ test('the row above the prompt lists what each session asked', async ($, on) => 
   expect(r.text).toMatch(/Job search .*Turn Tailscale on\?/)
   for (const surface of ['terminal', 'desktop'] as const) {
     const ui = await $.ui.mount({ plugin: 'needs-you', component: 'AbovePrompt', surface, props: {} } as any)
-    expect((await ui.find({ type: 'Text', text: /needs you/ }))?.text).toBe('1 session needs you')
     expect((await ui.find({ type: 'Text', text: /Tailscale/ }))?.text).toMatch(/Turn Tailscale on/)
     const link: any = await ui.find({ type: 'Link' } as any)
     expect(link?.props?.href ?? link?.href).toBe('https://claude.ai/code/local_1')

@@ -141,7 +141,6 @@ export const register: Register = on => {
     const more = list.length - ROWS
     return (
       <Box flexDirection="column">
-        <Text bold>{summaryLine(list)}</Text>
         {list.slice(0, ROWS).map(w => (
           <Box>
             <Text dimColor>· </Text>
