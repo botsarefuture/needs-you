@@ -1,6 +1,6 @@
 {
   "name": "needs-you",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Shows which of your Claude Code sessions are waiting on you, and what each one asked, above the prompt in every session.",
   "author": {
     "name": "Olivia"
